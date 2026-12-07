@@ -1,0 +1,170 @@
+{
+  "id": "TV-PYC-91-v1",
+  "synthetic": true,
+  "source_note": "Headline values from v1 Protect Your Cash; dates, event decomposition, timing shifts and costs invented solely for reproducible design competition. Not real company data. All base events confirmed in this fixture; original interventions assumed eligible for conditional comparison, not executed.",
+  "currency": "EGP",
+  "opening_cash_egp": 240000,
+  "minimum_reserve_egp": 30000,
+  "start_date": "2027-01-04",
+  "end_date": "2027-04-04",
+  "days": 91,
+  "events": [
+    {
+      "id": "BASE-07",
+      "day": 7,
+      "date": "2027-01-10",
+      "amount_egp": -30000,
+      "kind": "mandatory_operating",
+      "evidence": "synthetic_confirmed",
+      "economic_event_id": "BASE-07"
+    },
+    {
+      "id": "BASE-14",
+      "day": 14,
+      "date": "2027-01-17",
+      "amount_egp": -40000,
+      "kind": "mandatory_operating",
+      "evidence": "synthetic_confirmed",
+      "economic_event_id": "BASE-14"
+    },
+    {
+      "id": "BASE-21",
+      "day": 21,
+      "date": "2027-01-24",
+      "amount_egp": -40000,
+      "kind": "mandatory_operating",
+      "evidence": "synthetic_confirmed",
+      "economic_event_id": "BASE-21"
+    },
+    {
+      "id": "BASE-28",
+      "day": 28,
+      "date": "2027-01-31",
+      "amount_egp": -40000,
+      "kind": "mandatory_operating",
+      "evidence": "synthetic_confirmed",
+      "economic_event_id": "BASE-28"
+    },
+    {
+      "id": "BASE-35",
+      "day": 35,
+      "date": "2027-02-07",
+      "amount_egp": -40000,
+      "kind": "mandatory_operating",
+      "evidence": "synthetic_confirmed",
+      "economic_event_id": "BASE-35"
+    },
+    {
+      "id": "PAYROLL-40",
+      "day": 40,
+      "date": "2027-02-12",
+      "amount_egp": -35000,
+      "kind": "payroll",
+      "evidence": "synthetic_confirmed",
+      "economic_event_id": "PAYROLL-40"
+    },
+    {
+      "id": "TAX-40",
+      "day": 40,
+      "date": "2027-02-12",
+      "amount_egp": -20000,
+      "kind": "tax",
+      "evidence": "synthetic_confirmed",
+      "economic_event_id": "TAX-40"
+    },
+    {
+      "id": "SUP-40",
+      "day": 40,
+      "date": "2027-02-12",
+      "amount_egp": -18000,
+      "kind": "payable",
+      "evidence": "synthetic_confirmed",
+      "economic_event_id": "SUP-40"
+    },
+    {
+      "id": "SPEND-40",
+      "day": 40,
+      "date": "2027-02-12",
+      "amount_egp": -12000,
+      "kind": "discretionary",
+      "evidence": "synthetic_confirmed",
+      "economic_event_id": "SPEND-40"
+    },
+    {
+      "id": "OTHER-IN-47",
+      "day": 47,
+      "date": "2027-02-19",
+      "amount_egp": 80000,
+      "kind": "receipt",
+      "evidence": "synthetic_confirmed",
+      "economic_event_id": "OTHER-IN-47"
+    },
+    {
+      "id": "AR-A-49",
+      "day": 49,
+      "date": "2027-02-21",
+      "amount_egp": 25000,
+      "kind": "receivable",
+      "evidence": "synthetic_confirmed",
+      "economic_event_id": "AR-A-49"
+    }
+  ],
+  "interventions": [
+    {
+      "id": "A",
+      "name": "Accelerate receivable",
+      "original_event_id": "AR-A-49",
+      "old_day": 49,
+      "new_day": 40,
+      "cost_egp": 500,
+      "cost_day": 65,
+      "requires": "confirmed accelerated timing"
+    },
+    {
+      "id": "B",
+      "name": "Supplier deferral",
+      "original_event_id": "SUP-40",
+      "old_day": 40,
+      "new_day": 55,
+      "cost_egp": 600,
+      "cost_day": 65,
+      "requires": "valid supplier agreement"
+    },
+    {
+      "id": "C",
+      "name": "Discretionary deferral",
+      "original_event_id": "SPEND-40",
+      "old_day": 40,
+      "new_day": 60,
+      "cost_egp": 0,
+      "cost_day": 65,
+      "requires": "eligible discretionary spend and approval"
+    },
+    {
+      "id": "F",
+      "name": "Optional confirmed financing",
+      "original_event_id": null,
+      "new_day": 40,
+      "draw_egp": 15000,
+      "repayment_day": 75,
+      "repayment_egp": 16000,
+      "cost_egp": 1000,
+      "requires": "verified facility and permitted debt",
+      "enabled_default": false
+    }
+  ],
+  "default_eligible": [
+    "A",
+    "B",
+    "C"
+  ],
+  "ordering": "All events in a day net at end of day. Production must detect intra-day liquidity if timestamps matter.",
+  "objective_order": [
+    "minimize_max_negative_cash",
+    "minimize_max_reserve_shortfall",
+    "minimize_economic_cost",
+    "minimize_action_count",
+    "stable_id_tie_break"
+  ],
+  "scenario_isolation": true
+}

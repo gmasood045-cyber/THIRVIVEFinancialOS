@@ -1,0 +1,121 @@
+a91da34 P3: ScreenLabel overlay (no extra React roots), view offset + label declutter, immediate governance persistence, e2e governance flow
+ src/hq/HQCanvas.tsx                                |  15 +-
+ src/lab/LabCanvas.tsx                              |  13 +-
+ src/shell/Fallback.tsx                             |   2 +-
+ src/shell/Shell.tsx                                |   4 +-
+ src/state/store.ts                                 |  31 ++-
+ src/views/Missions.tsx                             |   2 +-
+ src/world/CashWorldCanvas.tsx                      |   4 +-
+ src/world/City.tsx                                 |   2 +-
+ src/world/Flows.tsx                                |   6 +-
+ src/world/Labels.tsx                               |   6 +-
+ src/world/ScreenLabel.tsx                          | 148 +++++++++++++
+ src/world/ViewOffset.tsx                           |  45 ++++
+ submission/logs/build.log                          |  30 +++
+ submission/logs/e2e-flow.json                      | 232 +++++++++++++++++++++
+ submission/screenshots/checkpoints/p2-hq-ask.png   |   3 +
+ submission/screenshots/checkpoints/p2-hq-v1.png    |   3 +
+ submission/screenshots/checkpoints/p2-lab-v1.png   |   3 +
+ submission/screenshots/checkpoints/p2-lab-v2.png   |   3 +
+ submission/screenshots/checkpoints/p2-missions.png |   3 +
+ submission/screenshots/checkpoints/p2-nogl.png     |   3 +
+ submission/screenshots/checkpoints/p2-ops.png      |   3 +
+ .../screenshots/checkpoints/p2-workspace.png       |   3 +
+ submission/screenshots/checkpoints/p2-world-ar.png |   3 +
+ .../checkpoints/p2-world-desktop-v2.png            |   3 +
+ .../screenshots/checkpoints/p2-world-desktop.png   |   3 +
+ .../screenshots/checkpoints/p2-world-mobile.png    |   3 +
+ submission/screenshots/checkpoints/p2-world-v3.png |   3 +
+ submission/screenshots/checkpoints/p2-world-v4.png |   3 +
+ submission/screenshots/checkpoints/p2-world-v5.png |   3 +
+ tests/e2e/dbg.mjs                                  |   6 +
+ tests/e2e/flow.mjs                                 | 102 +++++++++
+ 31 files changed, 662 insertions(+), 31 deletions(-)
+dea1923 P2: shell, router, World/Lab/HQ/Missions/Ops/Workspace views, Lab and HQ 3D
+ src/App.tsx                 |  10 +-
+ src/app/App.tsx             |   6 +
+ src/app/routes.tsx          |  36 +++
+ src/core/agents.ts          |  44 ++--
+ src/hq/HQCanvas.tsx         | 442 +++++++++++++++++++++++++++++++++
+ src/lab/LabCanvas.tsx       | 192 +++++++++++++++
+ src/shell/Dock.tsx          | 188 ++++++++++++++
+ src/shell/Fallback.tsx      |  49 ++++
+ src/shell/Shell.tsx         | 399 ++++++++++++++++++++++++++++++
+ src/shell/TableOverlay.tsx  |  32 +++
+ src/state/ops.ts            | 115 +++++++++
+ src/state/store.ts          |   3 +-
+ src/ui/charts.tsx           |  86 +++++++
+ src/ui/kit.tsx              | 157 ++++++++++++
+ src/ui/sound.ts             |  29 +++
+ src/views/HQ.tsx            | 327 +++++++++++++++++++++++++
+ src/views/Lab.tsx           | 543 +++++++++++++++++++++++++++++++++++++++++
+ src/views/Missions.tsx      | 124 ++++++++++
+ src/views/Ops.tsx           | 294 ++++++++++++++++++++++
+ src/views/WorkspacePage.tsx | 429 ++++++++++++++++++++++++++++++++
+ src/views/World.tsx         | 580 ++++++++++++++++++++++++++++++++++++++++++++
+ 21 files changed, 4053 insertions(+), 32 deletions(-)
+66b7860 P1: genuine procedural 3D Cash World (diorama, districts, Cash Core, flows, packets) + checkpoint renders
+ src/App.tsx                                        |   8 +-
+ src/i18n.ts                                        | 192 ++++++++++++
+ src/index.css                                      | 157 ++++++++++
+ src/main.tsx                                       |   4 +-
+ src/state/derived.ts                               | 125 ++++++++
+ src/state/solver.worker.ts                         |  20 ++
+ src/state/solverClient.ts                          |  48 +++
+ src/state/store.ts                                 | 212 +++++++++++++
+ src/world/CashCore.tsx                             | 131 ++++++++
+ src/world/CashWorldCanvas.tsx                      | 146 +++++++++
+ src/world/City.tsx                                 | 132 ++++++++
+ src/world/Flows.tsx                                | 191 ++++++++++++
+ src/world/Labels.tsx                               |  42 +++
+ src/world/Sky.tsx                                  |  36 +++
+ src/world/camera.ts                                |  10 +
+ src/world/cityBuilder.ts                           | 347 +++++++++++++++++++++
+ src/world/geom.ts                                  |  95 ++++++
+ src/world/layout.ts                                | 113 +++++++
+ src/world/materials.ts                             |  68 ++++
+ src/world/textures.ts                              | 226 ++++++++++++++
+ .../checkpoints/p1-cashworld-v1-first-render.png   |   3 +
+ .../checkpoints/p1-cashworld-v2-refined.png        |   3 +
+ tests/e2e/shot.mjs                                 |  16 +
+ 23 files changed, 2322 insertions(+), 3 deletions(-)
+cb9ab2d CORE: six synthetic mission datasets, mission evaluator, shared AI tool registry + 7 mission tests
+ src/core/agents.ts        | 250 ++++++++++++++++++++++++++++++++++++++++++
+ src/core/datasets.ts      | 274 ++++++++++++++++++++++++++++++++++++++++++++++
+ src/core/discovery.ts     |  13 ++-
+ src/core/missions.ts      | 100 +++++++++++++++++
+ src/core/runner.ts        |   7 +-
+ src/core/solver/verify.ts |   7 +-
+ src/core/types.ts         |   5 +-
+ tests/missions.test.ts    |  96 ++++++++++++++++
+ 8 files changed, 743 insertions(+), 9 deletions(-)
+94e8f66 CORE: intelligence, stress/robust, runner, governance, ingest + 14 regression tests
+ package.json           |   6 +-
+ src/core/governance.ts | 452 +++++++++++++++++++++++++++++++++++++++++++++++++
+ src/core/ingest.ts     | 152 +++++++++++++++++
+ src/core/intel.ts      | 413 ++++++++++++++++++++++++++++++++++++++++++++
+ src/core/runner.ts     | 240 ++++++++++++++++++++++++++
+ src/core/stress.ts     | 123 ++++++++++++++
+ tests/core.test.ts     | 287 +++++++++++++++++++++++++++++++
+ tests/smoke.ts         |  25 ---
+ tsconfig.json          |   2 +-
+ 9 files changed, 1673 insertions(+), 27 deletions(-)
+177fc42 P2/P3 checkpoint: THIRVIVE CORE engine, HiGHS MILP, oracle, beam benchmark, verifier
+ package.json                                       |  20 +-
+ pnpm-lock.yaml                                     | 777 ++++++++++++++++++++-
+ reference/Financial_Tests/expected_results.csv     |  10 +
+ reference/Financial_Tests/mission_test_cases.csv   |  14 +
+ .../Financial_Tests/protect_your_cash_events.csv   |  12 +
+ .../Financial_Tests/protect_your_cash_fixture.json | 170 +++++
+ reference/Financial_Tests/verify_fixture.py        |  34 +
+ src/core/cash.ts                                   | 424 +++++++++++
+ src/core/discovery.ts                              | 354 ++++++++++
+ src/core/fixture.ts                                | 168 +++++
+ src/core/solver/beam.ts                            |  52 ++
+ src/core/solver/milp.ts                            | 512 ++++++++++++++
+ src/core/solver/oracle.ts                          |  84 +++
+ src/core/solver/verify.ts                          | 201 ++++++
+ src/core/types.ts                                  | 360 ++++++++++
+ src/core/util.ts                                   | 163 +++++
+ tests/smoke.ts                                     |  25 +
+ 17 files changed, 3360 insertions(+), 20 deletions(-)

@@ -1,0 +1,10 @@
+{
+  "description": "A financial decision platform for business owners to track cash, forecast scenarios, uncover opportunities, and optimize decisions with verified insights.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}

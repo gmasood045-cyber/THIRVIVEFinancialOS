@@ -1,0 +1,10 @@
+selected,minimum_egp,first_low_day,first_breach_day,negative_shortfall_egp,reserve_gap_egp,economic_cost_egp,ending_egp,reserve_feasible
+none,-35000,40,40,35000,65000,0,70000,False
+A,-10000,40,40,10000,40000,500,69500,False
+B,-17000,40,40,17000,47000,600,69400,False
+C,-23000,40,40,23000,53000,0,70000,False
+A+B,8000,40,40,0,22000,1100,68900,False
+A+C,2000,40,40,0,28000,500,69500,False
+B+C,-5000,40,40,5000,35000,600,69400,False
+A+B+C,20000,40,40,0,10000,1100,68900,False
+A+B+C+F,35000,40,,0,0,2100,67900,True
